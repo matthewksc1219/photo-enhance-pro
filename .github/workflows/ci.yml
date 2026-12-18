@@ -9,3 +9,16 @@ jobs:
         with: { node-version: '20' }
       - name: Run tests
         run: node tests/run-tests.js
+      - name: Upload web app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-enhance-pro-web
+          path: |
+            index.html
+            css
+            js
+            assets
+            manifest.webmanifest
+            sw.js
+            README.md
+            LICENSE
