@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearPhoto Pro 相片無損增強</title>
+<meta name="description" content="真無損保留、本機增強、自帶 AI Key（最多5個）引導申請。無帳號、無追蹤。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5e57">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip / 跳到主內容</a>
+<header class="top">
+  <div class="brand"><img src="assets/icon.svg" alt="" width="44" height="44">
+    <div><h1 data-i18n="appTitle">ClearPhoto Pro 相片無損增強</h1>
+    <p data-i18n="tagline"></p></div></div>
+  <div class="top-controls" role="group" aria-label="Settings">
+    <label><span data-i18n="language"></span>
+      <select id="langSel" aria-label="Language">
+        <option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option>
+      </select></label>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="modeGeneral" aria-pressed="true" data-i18n="modeGeneral"></button>
+      <button id="modeAdvanced" aria-pressed="false" data-i18n="modeAdvanced"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <p class="honest" role="note" data-i18n="honestNote"></p>
+
+  <section class="card" aria-labelledby="audH">
+    <h2 id="audH" data-i18n="audience"></h2>
+    <div class="row wrap" id="audRow" role="group" aria-label="Audience">
+      <button data-aud="adult" aria-pressed="true" data-i18n="audAdult"></button>
+      <button data-aud="teen" aria-pressed="false" data-i18n="audTeen"></button>
+      <button data-aud="child" aria-pressed="false" data-i18n="audChild"></button>
+      <button data-aud="elder" aria-pressed="false" data-i18n="audElder"></button>
+      <button data-aud="sen" aria-pressed="false" data-i18n="audSen"></button>
+    </div>
+    <p id="audNote" class="note" hidden></p>
+    <details class="access"><summary data-i18n="fontSize"></summary>
+      <div class="row wrap">
+        <label><span data-i18n="fontSize"></span>
+          <select id="fontSel"><option value="normal" data-i18n="fontNormal"></option>
+          <option value="large" data-i18n="fontLarge"></option><option value="xl" data-i18n="fontXL"></option></select></label>
+        <label class="check"><input type="checkbox" id="contrastChk"> <span data-i18n="highContrast"></span></label>
+        <label class="check"><input type="checkbox" id="motionChk"> <span data-i18n="reduceMotion"></span></label>
+        <label class="check"><input type="checkbox" id="speakChk"> <span data-i18n="speak"></span></label>
+      </div>
+      <p class="note" data-i18n="shortcuts"></p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1" data-i18n="step1"></h2>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose photo">
+      <p data-i18n="dropHere"></p>
+      <div class="row">
+        <button id="chooseBtn" class="primary big" data-i18n="choosePhoto"></button>
+        <label class="btn big" for="camInput" data-i18n="takePhoto"></label>
+        <button id="sampleBtn" class="big" data-i18n="samplePhoto"></button>
+      </div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+    <div id="photoInfo" class="note" aria-live="polite"></div>
+    <img id="preview" class="preview" alt="" hidden>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 id="s2" data-i18n="step2"></h2>
+    <div class="grid" id="useGrid" role="group" aria-label="Purpose"></div>
+    <h3 data-i18n="engine"></h3>
+    <div class="grid" id="engGrid" role="group" aria-label="Engine"></div>
+  </section>
+
+  <section class="card" id="advCard" aria-labelledby="advH" hidden>
+    <h2 id="advH" data-i18n="modeAdvanced"></h2>
+    <div class="adv-grid">
+      <label><span data-i18n="scale"></span>
+        <select id="scaleSel"><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label>
+      <label><span data-i18n="provider"></span><select id="provSel"></select></label>
+      <label><span data-i18n="model"></span><input id="modelInput" type="text"></label>
+      <label><span data-i18n="outputFormat"></span>
+        <select id="fmtSel"><option value="png">PNG</option><option value="webp">WebP</option><option value="jpeg">JPEG</option></select></label>
+      <label><span data-i18n="jpegQuality"></span> <output id="qOut">92</output>
+        <input id="qRange" type="range" min="50" max="100" value="92"></label>
+      <label><span data-i18n="targetWidth"></span><input id="targetW" type="number" min="0" value="0"></label>
+      <label><span data-i18n="filenameTpl"></span><input id="tplInput" type="text" value="{name}_{engine}_{scale}"></label>
+      <label class="check"><input type="checkbox" id="faceChk"> <span data-i18n="faceFix"></span></label>
+    </div>
+    <p class="note" data-i18n="webpNote"></p>
+    <div class="adv-grid" id="sliderGrid"></div>
+    <p id="scaleWarn" class="warn" role="alert" hidden></p>
+    <details><summary data-i18n="dpiCalc"></summary>
+      <div class="row wrap"><label><span data-i18n="dpi"></span>
+        <select id="dpiSel"><option>150</option><option selected>300</option><option>600</option></select></label>
+        <span id="dpiOut" aria-live="polite"></span></div>
+    </details>
+    <details><summary data-i18n="batch"></summary>
+      <div class="row wrap"><button id="batchAddBtn" data-i18n="batchAdd"></button>
+      <button id="batchRunBtn" class="primary" data-i18n="batchRun"></button></div>
+      <ul id="batchList"></ul><p id="batchEmpty" class="note" data-i18n="batchEmpty"></p>
+    </details>
+    <details><summary data-i18n="preset"></summary>
+      <div class="row wrap"><input id="presetName" type="text" aria-label="Preset name" placeholder="Preset name">
+      <button id="presetSaveBtn" data-i18n="presetSave"></button>
+      <select id="presetSel" aria-label="Preset"></select>
+      <button id="presetExportBtn" data-i18n="presetExport"></button>
+      <label class="btn" for="presetImportInput" data-i18n="presetImport"></label>
+      <input type="file" id="presetImportInput" accept="application/json" hidden></div>
+    </details>
+    <details><summary data-i18n="history"></summary>
+      <ul id="historyList"></ul><button id="historyClearBtn" data-i18n="historyClear"></button>
+    </details>
+    <details><summary data-i18n="diagnostics"></summary>
+      <p id="costOut" aria-live="polite"></p><p class="note" data-i18n="costDisclaimer"></p>
+      <button id="diagBtn" data-i18n="diagDownload"></button>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <h2 id="s3" data-i18n="step3"></h2>
+    <button id="enhanceBtn" class="primary huge" data-i18n="enhanceNow"></button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="resultWrap" hidden>
+      <h3 data-i18n="beforeAfter"></h3>
+      <div class="compare" id="compareBox">
+        <img id="cmpAfter" alt="">
+        <div class="cmp-top" id="cmpTop"><img id="cmpBefore" alt=""></div>
+        <span class="cmp-tag left" data-i18n="original"></span>
+        <span class="cmp-tag right" data-i18n="result"></span>
+      </div>
+      <input id="cmpRange" type="range" min="0" max="100" value="50" aria-label="Before after slider">
+      <label><span data-i18n="zoom"></span>
+        <input id="zoomRange" type="range" min="100" max="300" value="100" aria-label="Zoom"></label>
+      <p id="resultInfo" class="note"></p>
+      <a id="downloadLink" class="btn primary big" href="#" download data-i18n="download"></a>
+    </div>
+  </section>
+
+  <section class="card" id="agentsCard" aria-labelledby="agH">
+    <h2 id="agH" data-i18n="agentsTitle"></h2>
+    <p data-i18n="agentsIntro"></p>
+    <details open><summary data-i18n="wizardTitle"></summary>
+      <div class="adv-grid">
+        <label><span data-i18n="wizPurpose"></span><select id="wizPurpose">
+          <option value="free" data-i18n="wizFree"></option><option value="face" data-i18n="wizOldFace"></option>
+          <option value="product" data-i18n="wizProduct"></option><option value="anime" data-i18n="wizAnime"></option>
+          <option value="document" data-i18n="wizDoc"></option><option value="batch" data-i18n="wizBatch"></option></select></label>
+        <label><span data-i18n="wizBudget"></span><select id="wizBudget">
+          <option value="free" data-i18n="budFree"></option><option value="payg" data-i18n="budPayg"></option></select></label>
+        <label><span data-i18n="wizPrivacy"></span><select id="wizPrivacy">
+          <option value="upload" data-i18n="privUpload"></option><option value="local" data-i18n="privLocal"></option></select></label>
+      </div>
+      <button id="wizBtn" class="primary big" data-i18n="wizRecommend"></button>
+      <div id="wizOut" aria-live="polite"></div>
+    </details>
+    <div id="slotList"></div>
+    <button id="deleteAllBtn" class="danger" data-i18n="deleteAllKeys"></button>
+  </section>
+
+  <section class="card" aria-labelledby="pvH">
+    <h2 id="pvH" data-i18n="privacyTitle"></h2>
+    <p data-i18n="privacyBody"></p>
+    <p class="note"><span data-i18n="version"></span> 1.0.0 · <span data-i18n="trademarkNote"></span></p>
+  </section>
+  <pre id="autotest-results" hidden></pre>
+</main>
+<script src="js/core.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
