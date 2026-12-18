@@ -233,16 +233,19 @@ function updateScaleWarn(){var p=state.photo;var w=p?Core.scaleWarning(p.w,p.h,s
 
 /* ---------- AI agent slots ---------- */
 var GUIDE={
- hf:['Register / sign in at Hugging Face','Settings → Access Tokens → New token (Read is enough to start; never share it)','Note: free accounts currently get no monthly inference credits — buy credits or PRO before AI calls','Paste the hf_… token below, choose an upscaling model id, then Test'],
- replicate:['Sign in to Replicate (GitHub login works)','Account → API tokens → Create token','Add billing and set a spend limit in account settings','Paste the r8_… token below (default model nightmareai/real-esrgan), then Test'],
- fal:['Sign in to fal.ai dashboard','Dashboard → API Keys → Create key','Buy prepaid credits and watch usage in Billing','Paste the key below, pick a model (clarity-upscaler / topaz), then Test'],
- stability:['Register at Stability AI Platform','Account → API Keys → create key (new accounts get 25 free credits)','Buy credits when needed (1 credit = US$0.01); set your own budget','Paste the sk-… key below, choose fast/conservative/creative, then Test'],
+ hf:['PAID OPTIONAL — free accounts get no inference credits. Register / sign in at Hugging Face','Settings → Access Tokens → New token (Read is enough to start; never share it)','Note: free accounts currently get no monthly inference credits — buy credits or PRO before AI calls','Paste the hf_… token below, choose an upscaling model id, then Test'],
+ replicate:['PAID OPTIONAL (about US$0.002/image). Sign in to Replicate (GitHub login works)','Account → API tokens → Create token','Add billing and set a spend limit in account settings','Paste the r8_… token below (default model nightmareai/real-esrgan), then Test'],
+ fal:['PAID OPTIONAL (prepaid credits). Sign in to fal.ai dashboard','Dashboard → API Keys → Create key','Buy prepaid credits and watch usage in Billing','Paste the key below, pick a model (clarity-upscaler / topaz), then Test'],
+ stability:['FREE FIRST: register at Stability AI Platform — new accounts get 25 free credits, no credit card required to start','Account → API Keys → create key','Use the free credits first (Fast Upscale = 2 credits, so about 12 free images); only buy credits if you choose (1 credit = US$0.01)','Paste the sk-… key below, choose fast/conservative/creative, then Test'],
  custom:['Run your own or proxy server that accepts JSON {image, scale, face_enhance}','Return JSON {image_url} or {image: data-url}; enable CORS for this page','Optional: protect it with a bearer key','Enter the endpoint URL and key below, then Test']};
+function tierLabel(p){return t(p.tier==='free'?'tierFree':p.tier==='paid'?'tierPaid':'tierAdvanced');}
+function sortedProviders(){var rank={free:0,paid:1,advanced:2};return Core.PROVIDERS.slice().sort(function(a,b){return rank[a.tier]-rank[b.tier];});}
 function buildSlots(){var wrap=$('slotList');wrap.innerHTML='';
- Core.PROVIDERS.forEach(function(p,idx){
+ var intro=document.createElement('p');intro.className='note';intro.textContent=t('freeFirstNote');wrap.appendChild(intro);
+ sortedProviders().forEach(function(p,idx){
   var d=document.createElement('div');d.className='slot';d.dataset.provider=p.id;
   var saved=getKey(p.id);
-  d.innerHTML='<h3>'+(idx+1)+'. '+p.name+'</h3>'+
+  d.innerHTML='<h3>'+(idx+1)+'. '+p.name+' — '+tierLabel(p)+'</h3>'+
    '<p class="note">'+t('priceNote')+': '+p.priceNote+' ('+t('checkedOn')+' '+Core.CHECKED_DATE+')</p>'+
    '<p class="note">'+p.corsNote+'</p>'+
    '<details><summary>'+t('guideSteps')+'</summary><ol>'+
@@ -268,8 +271,8 @@ function buildSlots(){var wrap=$('slotList');wrap.innerHTML='';
     if(g&&g!==p.id)d.querySelector('.tout').textContent='→ '+Core.providerById(g).name+'?';},0);});
   wrap.appendChild(d);});
  var sel=$('provSel');var cur=sel.value;sel.innerHTML='';
- Core.PROVIDERS.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name;sel.appendChild(o);});
- sel.value=cur&&Core.providerById(cur)?cur:'replicate';
+ sortedProviders().forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name+' ('+tierLabel(p)+')';sel.appendChild(o);});
+ sel.value=cur&&Core.providerById(cur)?cur:'stability';
  syncModelInput();}
 function syncModelInput(){var id=$('provSel').value;
  $('modelInput').value=localStorage.getItem('cp-model-'+id)||Core.providerById(id).defaultModel;updateCost();}
@@ -301,13 +304,13 @@ function wizard(){var a={purpose:$('wizPurpose').value,budget:$('wizBudget').val
  var r=Core.recommend(a);var out=$('wizOut');
  if(r.engine==='local'){out.innerHTML='<p></p>';out.querySelector('p').textContent=t('wizLocalResult');setEngine('local');return;}
  out.innerHTML='<p><b>'+t('wizResult')+':</b> '+
-  r.providers.map(function(id,i){return (i+1)+'. '+Core.providerById(id).name;}).join(' → ')+'</p>';
+  r.providers.map(function(id,i){var p=Core.providerById(id);return (i+1)+'. '+p.name+' ('+tierLabel(p)+')';}).join(' → ')+'</p><p class="note">'+t('freeFirstNote')+'</p>';
  $('provSel').value=r.providers[0];syncModelInput();setEngine('ai');}
 function collectSettings(){var s=settings();return{app:'ClearPhotoPro',version:Core.VERSION,use:state.use,
  engine:state.engine,settings:s,lang:state.lang};}
 function applySettings(o){if(!o||!o.settings)return;var s=o.settings;
  if(o.use)selectUse(o.use);if(o.engine)setEngine(o.engine);
- $('scaleSel').value=String(s.scale||2);$('provSel').value=s.provider||'replicate';
+ $('scaleSel').value=String(s.scale||2);$('provSel').value=s.provider||'stability';
  $('modelInput').value=s.model||'';$('fmtSel').value=s.fmt||'png';
  $('qRange').value=Math.round((s.quality||0.92)*100);$('targetW').value=s.targetW||0;
  $('faceChk').checked=!!s.face;
@@ -427,7 +430,7 @@ function autotest(){
        var exp=Core.stripKeys({settings:{apiKey:'r8_secretsecret'},x:1});
        ok('export strips keys',!Core.containsKeyLike(exp)&&!JSON.stringify(exp).includes('secret'));
        var rec=Core.recommend({purpose:'face',budget:'payg',privacy:'upload'});
-       ok('wizard face->replicate first',rec.providers[0]==='replicate');
+       ok('wizard free-first stability, replicate paid optional',rec.providers[0]==='stability'&&rec.providers[1]==='replicate');
        ok('wizard local privacy',Core.recommend({privacy:'local'}).engine==='local');
        setAud('child');ok('child hides agents',$('agentsCard').hidden&&state.engine!=='ai');
        setAud('adult');

@@ -1,4 +1,4 @@
-# ClearPhoto Pro 相片無損增強 v1.0.0
+# ClearPhoto Pro 相片無損增強 v1.0.1
 
 工作名，未查商標。純前端 Web App + PWA，零依賴、可離線、無帳號、無追蹤、無後端。
 
@@ -22,3 +22,5 @@ Key 預設只存 sessionStorage，勾選先 localStorage；絕不上傳我哋後
 
 文件：`docs/USER_MANUAL.md`、`docs/PRODUCT_COMPARISON.md`、`docs/PLATFORM_RECOMMENDATION.md`、`docs/PRIVACY_LICENSE.md`
 測試：`node tests/run-tests.js`；一鍵流水線：`python3 scripts/automate.py`
+
+> 申請 AI Agent Key 先建議免費：Stability AI 新帳戶 25 免費 credits、唔使綁卡優先；Replicate／fal.ai／Hugging Face 為付費可選並明示收費；免費額度用完降級本機增強，唔彈付費升級。

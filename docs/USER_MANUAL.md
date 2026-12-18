@@ -30,3 +30,6 @@ PNG/WebP/JPEG（WebP 未必真無損）、目標闊度、列印 DPI 計算、檔
 ## 不同人士
 小朋友（家長陪同，隱藏 Key/外連）/ 青少年（私隱同收費提示）/ 成年人 / 長者特大掣 / SEN 低刺激專注；
 字體三檔、高對比、減少動畫、廣東話朗讀（視裝置）、鍵盤 Ctrl+O/E/D、螢幕閱讀器標籤。
+
+## 申請 AI Key：免費優先
+先申請 Stability AI（新帳戶 25 免費 credits、唔使綁卡，Fast Upscale 每張 2 credits，約 12 張免費）。付費供應商（Replicate、fal.ai、Hugging Face）只列可選並明示收費。免費額度用完，改用本機增強即可，唔使付費。

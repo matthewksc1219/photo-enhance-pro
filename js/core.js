@@ -3,37 +3,37 @@
    except to the provider the user explicitly chose. */
 (function (root) {
   'use strict';
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.1';
   var CHECKED_DATE = '2026-12-19';
 
   /* At most 5 AI agent slots. Prices checked 2026-12-19 against official
      pages; always confirm on the provider site before paying. */
   var PROVIDERS = [
-    { id:'hf', name:'Hugging Face', role:'entry', keyPrefix:'hf_',
+    { id:'hf', name:'Hugging Face', role:'entry', tier:'paid', keyPrefix:'hf_',
       signupUrl:'https://huggingface.co/join', keysUrl:'https://huggingface.co/settings/tokens',
       docsUrl:'https://huggingface.co/docs/inference-providers/en/pricing',
       defaultModel:'', modelHint:'user-chosen image-to-image / upscaling model id',
-      priceNote:'Free account: no monthly inference credits (official pricing page, checked '+CHECKED_DATE+'); buy credits or PRO. Provider rates passed through.',
+      priceNote:'PAID OPTIONAL. Free account: no monthly inference credits (official pricing page, checked '+CHECKED_DATE+'); buy credits or PRO. Provider rates passed through.',
       corsNote:'Router API may allow browser calls for some models; if blocked, use Custom Endpoint proxy.' },
-    { id:'replicate', name:'Replicate', role:'easy-payg', keyPrefix:'r8_',
+    { id:'replicate', name:'Replicate', role:'easy-payg', tier:'paid', keyPrefix:'r8_',
       signupUrl:'https://replicate.com/signin', keysUrl:'https://replicate.com/account/api-tokens',
       docsUrl:'https://replicate.com/nightmareai/real-esrgan',
       defaultModel:'nightmareai/real-esrgan', modelHint:'nightmareai/real-esrgan (face_enhance = GFPGAN-style face fix)',
-      priceNote:'Real-ESRGAN listed about US$0.002 per output image (checked '+CHECKED_DATE+'); confirm on model page.',
+      priceNote:'PAID OPTIONAL. Real-ESRGAN listed about US$0.002 per output image (checked '+CHECKED_DATE+'); confirm on model page.',
       corsNote:'Replicate API is not designed for direct browser calls (CORS may block). Fallback: Custom Endpoint proxy you control.' },
-    { id:'fal', name:'fal.ai', role:'fast', keyPrefix:'',
+    { id:'fal', name:'fal.ai', role:'fast', tier:'paid', keyPrefix:'',
       signupUrl:'https://fal.ai/dashboard', keysUrl:'https://fal.ai/dashboard/keys',
       docsUrl:'https://fal.ai/models/fal-ai/topaz/upscale/image',
       defaultModel:'fal-ai/clarity-upscaler', modelHint:'fal-ai/clarity-upscaler, fal-ai/seedvr/upscale/image or fal-ai/topaz/upscale/image',
-      priceNote:'Prepaid credits, per-model pricing; e.g. Topaz upscale listed US$0.08 up to 24MP output (checked '+CHECKED_DATE+'). Confirm on model page.',
+      priceNote:'PAID OPTIONAL. Prepaid credits, per-model pricing; e.g. Topaz upscale listed US$0.08 up to 24MP output (checked '+CHECKED_DATE+'). Confirm on model page.',
       corsNote:'fal recommends a server proxy to protect keys; direct browser calls may work but expose the key to this device only.' },
-    { id:'stability', name:'Stability AI', role:'quality', keyPrefix:'sk-',
+    { id:'stability', name:'Stability AI', role:'quality', tier:'free', keyPrefix:'sk-',
       signupUrl:'https://platform.stability.ai/', keysUrl:'https://platform.stability.ai/account/keys',
       docsUrl:'https://platform.stability.ai/docs/api-reference',
       defaultModel:'fast', modelHint:'fast (4x) / conservative / creative upscale',
-      priceNote:'1 credit = US$0.01; Fast Upscale 2 credits, Conservative 40, Creative 60; new accounts 25 free credits (checked '+CHECKED_DATE+'). Confirm on pricing page.',
+      priceNote:'FREE FIRST: new accounts get 25 free credits, no credit card required to start (checked '+CHECKED_DATE+'); after that 1 credit = US$0.01, Fast Upscale 2 credits, Conservative 40, Creative 60. Confirm on pricing page.',
       corsNote:'Direct browser calls may be blocked by CORS; fallback: Custom Endpoint proxy.' },
-    { id:'custom', name:'Custom Endpoint', role:'advanced', keyPrefix:'',
+    { id:'custom', name:'Custom Endpoint', role:'advanced', tier:'advanced', keyPrefix:'',
       signupUrl:'', keysUrl:'', docsUrl:'',
       defaultModel:'', modelHint:'Your own / proxy server URL accepting JSON {image, scale, face_enhance}',
       priceNote:'Depends on your own server / provider.',
@@ -46,14 +46,17 @@
   function recommend(a){
     a = a || {};
     if (a.privacy === 'local') return { engine:'local', providers:[], reason:'privacy-local' };
-    var order = [];
-    if (a.budget === 'free') order = ['stability','hf','replicate','fal','custom']; // stability 25 free credits; HF free has no credits now
-    else if (a.purpose === 'face' || a.purpose === 'oldphoto') order = ['replicate','fal','stability','hf','custom'];
-    else if (a.purpose === 'product' || a.purpose === 'document') order = ['fal','replicate','stability','hf','custom'];
-    else if (a.purpose === 'anime') order = ['replicate','hf','fal','stability','custom'];
-    else if (a.purpose === 'batch') order = ['replicate','fal','custom','stability','hf'];
-    else order = ['replicate','fal','stability','hf','custom'];
-    return { engine:'ai', providers:order.slice(0,3), reason:a.purpose||'general' };
+    /* Free-first rule: always recommend the free-credit provider first
+       (Stability AI, 25 free credits, no card to start); paid providers are
+       optional extras ranked by purpose, with prices shown. */
+    if (a.budget === 'free') return { engine:'ai', providers:['stability'], reason:'free-first' };
+    var paid = [];
+    if (a.purpose === 'face' || a.purpose === 'oldphoto') paid = ['replicate','fal'];
+    else if (a.purpose === 'product' || a.purpose === 'document') paid = ['fal','replicate'];
+    else if (a.purpose === 'anime') paid = ['replicate','hf'];
+    else if (a.purpose === 'batch') paid = ['replicate','custom'];
+    else paid = ['replicate','fal'];
+    return { engine:'ai', providers:['stability'].concat(paid), reason:'free-first' };
   }
 
   function validateKeyFormat(providerId, key){

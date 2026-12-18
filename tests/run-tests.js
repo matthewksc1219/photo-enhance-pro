@@ -13,8 +13,15 @@ test('provider ids',()=>assert.deepStrictEqual(Core.PROVIDERS.map(p=>p.id),
   ['hf','replicate','fal','stability','custom']));
 test('wizard privacy local -> no AI',()=>{const r=Core.recommend({privacy:'local'});
   assert.strictEqual(r.engine,'local');assert.strictEqual(r.providers.length,0);});
-test('wizard face -> replicate first (GFPGAN)',()=>
-  assert.strictEqual(Core.recommend({purpose:'face',budget:'payg',privacy:'upload'}).providers[0],'replicate'));
+test('wizard free-first: stability first, replicate paid optional (GFPGAN)',()=>{
+  const r=Core.recommend({purpose:'face',budget:'payg',privacy:'upload'});
+  assert.strictEqual(r.providers[0],'stability');assert.strictEqual(r.providers[1],'replicate');});
+test('wizard free budget -> only free provider',()=>
+  assert.deepStrictEqual(Core.recommend({purpose:'face',budget:'free',privacy:'upload'}).providers,['stability']));
+test('provider tiers: 1 free, 3 paid, 1 advanced',()=>{
+  assert.strictEqual(Core.PROVIDERS.filter(p=>p.tier==='free').length,1);
+  assert.strictEqual(Core.PROVIDERS.filter(p=>p.tier==='paid').length,3);
+  assert.ok(Core.providerById('stability').priceNote.includes('no credit card'));});
 test('wizard free -> stability first (25 free credits)',()=>
   assert.strictEqual(Core.recommend({purpose:'free',budget:'free',privacy:'upload'}).providers[0],'stability'));
 test('wizard batch/product/anime returns 3',()=>{['batch','product','anime','document'].forEach(p=>{

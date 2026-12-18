@@ -1,4 +1,4 @@
-# ClearPhoto Pro Photo Enhancer v1.0.0
+# ClearPhoto Pro Photo Enhancer v1.0.1
 
 Working name; trademark not yet checked. Pure front-end Web App + PWA,
 zero dependencies, offline-capable, no account, no tracking, no backend.
@@ -14,3 +14,5 @@ scale, model routing, DPI, presets, history, diagnostics. Trilingual UI
 (Traditional / Simplified / English); child/teen/adult/senior/SEN entries;
 large text, high contrast, reduced motion, voice prompts, keyboard shortcuts.
 See README.md and docs/.
+
+> Applying for an AI agent key? Start free: Stability AI gives new accounts 25 free credits with no card required; Replicate / fal.ai / Hugging Face are paid-optional with prices shown. When free credits run out, fall back to on-device enhancement — no paid-upgrade prompts.

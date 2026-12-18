@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1 — 2026-12-19
+- 免費優先：申請 AI Agent Key 先建議免費（Stability AI 25 免費 credits、唔使綁卡）；推薦精靈永遠免費排第一，付費供應商標示「付費可選」並明示收費；免費預算只推薦免費供應商；預設供應商改為 Stability AI；額度用完降級本機，唔彈付費升級。
+
 ## 1.0.0 — 2026-12-19
 - 首版：真無損（原尺寸 PNG + SHA-256 驗證）、本機插值增強、AI 增強（BYOK，最多 5 個 Agent 槽位）。
 - 推薦精靈 + 逐步申請引導（Hugging Face / Replicate / fal.ai / Stability AI / 自訂 Endpoint）。
