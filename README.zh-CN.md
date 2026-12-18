@@ -1,4 +1,4 @@
-# ClearPhoto Pro 照片无损增强 v1.0.1
+# ClearPhoto Pro 照片无损增强 v1.1.0
 
 工作名，未查商标。纯前端 Web App + PWA，零依赖、可离线、无账号、无追踪、无后端。
 

@@ -33,3 +33,6 @@ PNG/WebP/JPEG（WebP 未必真無損）、目標闊度、列印 DPI 計算、檔
 
 ## 申請 AI Key：免費優先
 先申請 Stability AI（新帳戶 25 免費 credits、唔使綁卡，Fast Upscale 每張 2 credits，約 12 張免費）。付費供應商（Replicate、fal.ai、Hugging Face）只列可選並明示收費。免費額度用完，改用本機增強即可，唔使付費。
+
+## 本地 Agent（私隱優先）
+唔想上傳相片：先用內置本機增強；想要本機 AI 畫質，可裝 Upscayl（Vulkan GPU）、chaiNNer（無 GPU 可 CPU 慢行）、Real-ESRGAN ncnn（指令批量）或 ComfyUI（8GB+ VRAM，可經自訂 Endpoint 連 localhost）。ONNX Web 瀏覽器版 Real-ESRGAN 排下一批整合。Ollama／LM Studio 係本地語言模型，只能描述相片，唔能夠增強像素。

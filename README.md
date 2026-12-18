@@ -1,4 +1,4 @@
-# ClearPhoto Pro 相片無損增強 v1.0.1
+# ClearPhoto Pro 相片無損增強 v1.1.0
 
 工作名，未查商標。純前端 Web App + PWA，零依賴、可離線、無帳號、無追蹤、無後端。
 
@@ -24,3 +24,5 @@ Key 預設只存 sessionStorage，勾選先 localStorage；絕不上傳我哋後
 測試：`node tests/run-tests.js`；一鍵流水線：`python3 scripts/automate.py`
 
 > 申請 AI Agent Key 先建議免費：Stability AI 新帳戶 25 免費 credits、唔使綁卡優先；Replicate／fal.ai／Hugging Face 為付費可選並明示收費；免費額度用完降級本機增強，唔彈付費升級。
+
+> 本地 Agent（私隱優先）：本機增強即用；ONNX Web Real-ESRGAN（模型 2.4–4.9MB，下一批整合）；Upscayl（需 Vulkan GPU）、chaiNNer（可 CPU）、Real-ESRGAN ncnn、ComfyUI（8GB+ VRAM）全部本機唔上傳。Ollama／LM Studio 只能睇相描述，唔能夠輸出增強像素，已誠實標示唔適合做增強。

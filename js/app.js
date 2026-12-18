@@ -237,11 +237,16 @@ var GUIDE={
  replicate:['PAID OPTIONAL (about US$0.002/image). Sign in to Replicate (GitHub login works)','Account → API tokens → Create token','Add billing and set a spend limit in account settings','Paste the r8_… token below (default model nightmareai/real-esrgan), then Test'],
  fal:['PAID OPTIONAL (prepaid credits). Sign in to fal.ai dashboard','Dashboard → API Keys → Create key','Buy prepaid credits and watch usage in Billing','Paste the key below, pick a model (clarity-upscaler / topaz), then Test'],
  stability:['FREE FIRST: register at Stability AI Platform — new accounts get 25 free credits, no credit card required to start','Account → API Keys → create key','Use the free credits first (Fast Upscale = 2 credits, so about 12 free images); only buy credits if you choose (1 credit = US$0.01)','Paste the sk-… key below, choose fast/conservative/creative, then Test'],
- custom:['Run your own or proxy server that accepts JSON {image, scale, face_enhance}','Return JSON {image_url} or {image: data-url}; enable CORS for this page','Optional: protect it with a bearer key','Enter the endpoint URL and key below, then Test']};
+ custom:['Run your own LOCAL server (e.g. ComfyUI / Real-ESRGAN on localhost — photos stay on your machine) or a proxy server that accepts JSON {image, scale, face_enhance}','Return JSON {image_url} or {image: data-url}; enable CORS for this page','Optional: protect it with a bearer key','Enter the endpoint URL and key below, then Test']};
 function tierLabel(p){return t(p.tier==='free'?'tierFree':p.tier==='paid'?'tierPaid':'tierAdvanced');}
 function sortedProviders(){var rank={free:0,paid:1,advanced:2};return Core.PROVIDERS.slice().sort(function(a,b){return rank[a.tier]-rank[b.tier];});}
 function buildSlots(){var wrap=$('slotList');wrap.innerHTML='';
  var intro=document.createElement('p');intro.className='note';intro.textContent=t('freeFirstNote');wrap.appendChild(intro);
+ var loc=document.createElement('div');loc.className='slot';
+ loc.innerHTML='<h3>'+t('localTitle')+'</h3><p class="note">'+t('localNote')+'</p>'+
+  Core.LOCAL_OPTIONS.map(function(o){return '<p class="note"><b>'+o.name+'</b> ['+t('tierLocal')+' · '+o.status+']<br>'+o.hardware+'<br>'+o.note+
+   (o.url?' <a target="_blank" rel="noopener" href="'+o.url+'">'+t('openOfficial')+'</a>':'')+'</p>';}).join('');
+ wrap.appendChild(loc);
  sortedProviders().forEach(function(p,idx){
   var d=document.createElement('div');d.className='slot';d.dataset.provider=p.id;
   var saved=getKey(p.id);
@@ -302,7 +307,7 @@ function testSlot(p,d){var key=getKey(p.id)||d.querySelector('.ki').value.trim()
 /* ---------- wizard / presets / history / diagnostics ---------- */
 function wizard(){var a={purpose:$('wizPurpose').value,budget:$('wizBudget').value,privacy:$('wizPrivacy').value};
  var r=Core.recommend(a);var out=$('wizOut');
- if(r.engine==='local'){out.innerHTML='<p></p>';out.querySelector('p').textContent=t('wizLocalResult');setEngine('local');return;}
+ if(r.engine==='local'){out.innerHTML='<p></p><p class="note"></p>';out.querySelector('p').textContent=t('wizLocalResult');out.querySelector('.note').textContent=t('localTitle')+': '+r.localOptions.map(function(id){return Core.LOCAL_OPTIONS.filter(function(o){return o.id===id;})[0].name;}).join(' → ');setEngine('local');return;}
  out.innerHTML='<p><b>'+t('wizResult')+':</b> '+
   r.providers.map(function(id,i){var p=Core.providerById(id);return (i+1)+'. '+p.name+' ('+tierLabel(p)+')';}).join(' → ')+'</p><p class="note">'+t('freeFirstNote')+'</p>';
  $('provSel').value=r.providers[0];syncModelInput();setEngine('ai');}

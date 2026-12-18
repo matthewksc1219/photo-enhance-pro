@@ -11,7 +11,14 @@ console.log('Providers & wizard');
 test('exactly 5 agent slots',()=>assert.strictEqual(Core.PROVIDERS.length,5));
 test('provider ids',()=>assert.deepStrictEqual(Core.PROVIDERS.map(p=>p.id),
   ['hf','replicate','fal','stability','custom']));
+test('local options: privacy, hardware, ollama honest',()=>{
+  assert.ok(Core.LOCAL_OPTIONS.length>=7);
+  Core.LOCAL_OPTIONS.forEach(o=>{assert.strictEqual(o.privacy,'local-no-upload');assert.ok(o.hardware.length>5);});
+  assert.strictEqual(Core.LOCAL_OPTIONS.find(o=>o.id==='ollama').status,'not-suitable');
+  assert.strictEqual(Core.LOCAL_OPTIONS.find(o=>o.id==='lmstudio').status,'not-suitable');
+  assert.ok(Core.LOCAL_OPTIONS.find(o=>o.id==='upscayl').hardware.includes('Vulkan'));});
 test('wizard privacy local -> no AI',()=>{const r=Core.recommend({privacy:'local'});
+  assert.ok(r.localOptions.includes('upscayl')&&r.localOptions.includes('onnx-web'));
   assert.strictEqual(r.engine,'local');assert.strictEqual(r.providers.length,0);});
 test('wizard free-first: stability first, replicate paid optional (GFPGAN)',()=>{
   const r=Core.recommend({purpose:'face',budget:'payg',privacy:'upload'});

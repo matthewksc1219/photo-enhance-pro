@@ -3,7 +3,7 @@
    except to the provider the user explicitly chose. */
 (function (root) {
   'use strict';
-  var VERSION = '1.0.1';
+  var VERSION = '1.1.0';
   var CHECKED_DATE = '2026-12-19';
 
   /* At most 5 AI agent slots. Prices checked 2026-12-19 against official
@@ -40,12 +40,43 @@
       corsNote:'Your server must allow CORS from this page origin.' }
   ];
 
+  /* Local agents/options (privacy first): no key, photos never uploaded.
+     Checked 2026-12-19. Ollama/LM Studio are local LLM runners: their vision
+     models can describe/assess a photo but cannot output enhanced pixels,
+     so they are listed honestly as NOT suitable for enhancement itself. */
+  var LOCAL_OPTIONS = [
+    { id:'builtin', name:'ClearPhoto 本機增強 (built-in)', url:'', status:'available',
+      hardware:'Any device / browser, no download', privacy:'local-no-upload',
+      note:'Interpolation upscale + sharpen/denoise in this app. Free, offline, zero upload. Not AI.' },
+    { id:'onnx-web', name:'ONNX Web Real-ESRGAN x4v3 (browser)', url:'https://huggingface.co/vlad-grig/realesr-general-x4v3-onnx', status:'planned',
+      hardware:'Model 2.4MB (fp16) / 4.9MB (fp32); WebGPU fast, WASM CPU fallback slow', privacy:'local-no-upload',
+      note:'Real AI super-resolution inside the browser once integrated (next batch); model downloads once, photos stay on device.' },
+    { id:'upscayl', name:'Upscayl (desktop)', url:'https://github.com/upscayl/upscayl', status:'external',
+      hardware:'Free/AGPL; needs Vulkan-compatible GPU (most iGPUs/CPUs will not work); Win10+/macOS12+/Linux', privacy:'local-no-upload',
+      note:'Easiest local AI upscaler (Real-ESRGAN based), one-click desktop app.' },
+    { id:'chainner', name:'chaiNNer (desktop)', url:'https://github.com/chaiNNer-org/chaiNNer', status:'external',
+      hardware:'Free/GPL; NVIDIA CUDA/TensorRT, AMD/Intel NCNN, Apple Silicon MPS, CPU fallback (slow)', privacy:'local-no-upload',
+      note:'Node-graph batch chains (PyTorch/NCNN/ONNX models); best when no usable GPU.' },
+    { id:'realesrgan-ncnn', name:'Real-ESRGAN ncnn-vulkan (CLI)', url:'https://github.com/xinntao/Real-ESRGAN', status:'external',
+      hardware:'Free/BSD-3; Vulkan GPU (Intel/AMD/NVIDIA), portable builds, tile option saves VRAM', privacy:'local-no-upload',
+      note:'Scriptable folder batch upscaling, general + anime models.' },
+    { id:'comfyui', name:'ComfyUI (local server)', url:'https://github.com/comfyanonymous/ComfyUI', status:'external',
+      hardware:'Free; GPU recommended, diffusion upscale models want 8GB+ VRAM (16GB+ comfortable)', privacy:'local-no-upload',
+      note:'Heavy local workflows; can connect here via Custom Endpoint pointing to your localhost server.' },
+    { id:'ollama', name:'Ollama (local LLM)', url:'https://ollama.com', status:'not-suitable',
+      hardware:'RAM/VRAM depends on model (vision models several GB download)', privacy:'local-no-upload',
+      note:'Vision models can describe/assess a photo, but cannot output enhanced pixels. Not an enhancer; listed for honesty.' },
+    { id:'lmstudio', name:'LM Studio (local LLM)', url:'https://lmstudio.ai', status:'not-suitable',
+      hardware:'RAM/VRAM depends on model (vision models several GB download)', privacy:'local-no-upload',
+      note:'Same as Ollama: local vision chat/assessment only, no pixel enhancement output.' }
+  ];
+
   function providerById(id){ for (var i=0;i<PROVIDERS.length;i++) if (PROVIDERS[i].id===id) return PROVIDERS[i]; return null; }
 
   /* Recommendation wizard: purpose + budget + privacy -> ranked provider ids */
   function recommend(a){
     a = a || {};
-    if (a.privacy === 'local') return { engine:'local', providers:[], reason:'privacy-local' };
+    if (a.privacy === 'local') return { engine:'local', providers:[], localOptions:['builtin','onnx-web','upscayl','chainner','realesrgan-ncnn','comfyui'], reason:'privacy-local' };
     /* Free-first rule: always recommend the free-credit provider first
        (Stability AI, 25 free credits, no card to start); paid providers are
        optional extras ranked by purpose, with prices shown. */
@@ -205,7 +236,7 @@
   ];
   function useCase(id){ for (var i=0;i<USE_CASES.length;i++) if (USE_CASES[i].id===id) return USE_CASES[i]; return USE_CASES[0]; }
 
-  var api = { VERSION:VERSION, CHECKED_DATE:CHECKED_DATE, PROVIDERS:PROVIDERS, providerById:providerById,
+  var api = { VERSION:VERSION, CHECKED_DATE:CHECKED_DATE, PROVIDERS:PROVIDERS, LOCAL_OPTIONS:LOCAL_OPTIONS, providerById:providerById,
     recommend:recommend, validateKeyFormat:validateKeyFormat, maskKey:maskKey, guessProvider:guessProvider,
     stripKeys:stripKeys, containsKeyLike:containsKeyLike, applyFilenameTemplate:applyFilenameTemplate,
     printSize:printSize, neededPixels:neededPixels, estimateCost:estimateCost, scaleWarning:scaleWarning,

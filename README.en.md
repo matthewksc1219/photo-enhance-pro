@@ -1,4 +1,4 @@
-# ClearPhoto Pro Photo Enhancer v1.0.1
+# ClearPhoto Pro Photo Enhancer v1.1.0
 
 Working name; trademark not yet checked. Pure front-end Web App + PWA,
 zero dependencies, offline-capable, no account, no tracking, no backend.
