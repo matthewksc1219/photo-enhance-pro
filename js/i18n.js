@@ -2,7 +2,7 @@
 (function(root){'use strict';
 var I18N={
  "zh-Hant": {
-  "appTitle": "ClearPhoto Pro 相片無損增強",
+  "appTitle": "清相修復 ClearPhoto Pro",
   "tagline": "真無損保留 · 本機增強 · 自帶 AI Key",
   "honestNote": "誠實講明：「無損」唔等於變返失去嘅細節。真無損只保留原圖；本機增強係插值放大；AI 會生成新像素，未必同真實一致，人臉同文字要檢查。",
   "modeGeneral": "一般模式",
@@ -196,10 +196,10 @@ var I18N={
   "adClose": "關閉廣告位",
   "paidNoAds": "付費版（去廣告）示範開關",
   "step3r": "第 3 步：一鍵修復／增強",
-  "trademarkNote": "工作名，未查商標。"
+  "trademarkNote": "已定名；名稱查核見 docs/BRAND.md，非法律意見。"
  },
  "zh-Hans": {
-  "appTitle": "ClearPhoto Pro 照片无损增强",
+  "appTitle": "清相修复 ClearPhoto Pro",
   "tagline": "真无损保留 · 本机增强 · 自带 AI Key",
   "honestNote": "诚实说明：「无损」不等于找回失去的细节。真无损只保留原图；本机增强是插值放大；AI 会生成新像素，未必与真实一致，人脸和文字要检查。",
   "modeGeneral": "一般模式",
@@ -393,10 +393,10 @@ var I18N={
   "adClose": "关闭广告位",
   "paidNoAds": "付费版（去广告）示范开关",
   "step3r": "第 3 步：一键修复／增强",
-  "trademarkNote": "工作名，未查商标。"
+  "trademarkNote": "已定名；名称查核见 docs/BRAND.md，非法律意见。"
  },
  "en": {
-  "appTitle": "ClearPhoto Pro Photo Enhancer",
+  "appTitle": "ClearPhoto Pro — Photo Repair & Enhancer",
   "tagline": "True lossless · On-device · Bring your own AI key",
   "honestNote": "Honest note: 'lossless' cannot restore lost detail. True-lossless keeps the original; on-device mode interpolates; AI invents new pixels that may differ from reality — check faces and text.",
   "modeGeneral": "Simple mode",
@@ -590,7 +590,7 @@ var I18N={
   "adClose": "Close ad slot",
   "paidNoAds": "Paid version (no ads) demo toggle",
   "step3r": "Step 3: Repair / Enhance",
-  "trademarkNote": "Working name; trademark not yet checked."
+  "trademarkNote": "Final name; see docs/BRAND.md for the name check (not legal advice)."
  }
 };
 function t(lang,key){return (I18N[lang]&&I18N[lang][key])||I18N['zh-Hant'][key]||key;}

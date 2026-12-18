@@ -3,7 +3,7 @@
    except to the provider the user explicitly chose. */
 (function (root) {
   'use strict';
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var CHECKED_DATE = '2026-12-19';
 
   /* At most 5 AI agent slots. Prices checked 2026-12-19 against official

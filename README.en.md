@@ -1,6 +1,6 @@
-# ClearPhoto Pro Photo Enhancer v1.2.0
+# ClearPhoto Pro — Photo Repair & Enhancer v1.2.1
 
-Working name; trademark not yet checked. Pure front-end Web App + PWA,
+Final name (chosen 2026-12-19); see docs/BRAND.md for the name check (not legal advice). Pure front-end Web App + PWA,
 zero dependencies, offline-capable, no account, no tracking, no backend.
 
 Honest concepts: true-lossless keeps original pixels (same-size PNG + SHA-256);

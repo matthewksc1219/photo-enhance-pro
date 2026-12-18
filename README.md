@@ -1,6 +1,6 @@
-# ClearPhoto Pro 相片修復增強 v1.2.0
+# 清相修復 ClearPhoto Pro v1.2.1
 
-工作名，未查商標。純前端 Web App + PWA，零依賴、可離線、無帳號、無追蹤、無後端。
+已定名（2026-12-19 Kenny 拍板）；名稱查核結果見 docs/BRAND.md，非法律意見。純前端 Web App + PWA，零依賴、可離線、無帳號、無追蹤、無後端。
 
 ## 誠實核心概念
 1. **真無損**：原圖保留、同尺寸無損 PNG 輸出、顯示原檔 SHA-256/尺寸/大小。JPEG 轉 PNG 唔會變返失去嘅細節。
@@ -35,7 +35,7 @@ Key 預設只存 sessionStorage，勾選先 localStorage；絕不上傳我哋後
 AI 修復（可選）：撕裂缺失/黑白上色/嚴重人臉損壞——本地優先（ComfyUI/chaiNNer 唔上傳）→
 免費優先（Stability inpaint/erase 每張 5 credits，25 免費 credits 約 5 張）→ 付費可選
 （Replicate tencentarc/gfpgan 約 US$0.002/張）。AI 補出內容係生成嘅，唔保證還原真相。
-另有 Muse Space 版「ClearPhoto Pro 相片修復增強」撳開即用（核心修復/增強流程；批量同完整
+另有 Muse Space 版「清相修復 ClearPhoto Pro」撳開即用（核心修復/增強流程；批量同完整
 5 槽位 Key 管理喺 PWA 版）。
 
 ## 廣告變現架構（示範位，未接真廣告）
