@@ -12,3 +12,6 @@ SVG + PNG 192/512 已生成放入 `assets/`，PWA manifest 已引用。
 ## 設計方向
 深海綠 #0b5e57 主色 + 暖橙 #e8873a 強調 + 米白底；系統字體（繁體優先 PingFang HK/
 Microsoft JhengHei）；大字大掣、寬鬆間距、一次一重點；長者特大、SEN 低刺激、高對比可選。
+
+Space 版製作時另建議：清晰相片王 ClearPhoto Pro／相片亮麗坊 PhotoGlow／舊相翻新館 PhotoRevive
+（圖示檔喺 assets/brand/）。兩組候選一併交 Kenny 一次揀，推薦仍係「清相修復 ClearPhoto Pro」。
