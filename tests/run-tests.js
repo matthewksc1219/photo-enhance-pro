@@ -74,6 +74,63 @@ test('scale warning',()=>{assert.strictEqual(Core.scaleWarning(4000,3000,8),'hug
 test('use cases: lossless is scale1',()=>{const u=Core.useCase('lossless');
   assert.strictEqual(u.engine,'lossless');assert.strictEqual(u.scale,1);});
 
+
+console.log('Repair (synthetic damaged images)');
+function mkImg(w,h,fn){const d=new Uint8ClampedArray(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,c=fn(x,y);
+    d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255;}
+  return {data:d,width:w,height:h};}
+test('repair types tiers: 5 local + 3 ai',()=>{
+  assert.strictEqual(Core.REPAIR_TYPES.filter(r=>r.tier==='local').length,5);
+  assert.strictEqual(Core.REPAIR_TYPES.filter(r=>r.tier==='ai').length,3);
+  assert.strictEqual(Core.AI_REPAIR.torn.free.credits,5);
+  assert.strictEqual(Core.AI_REPAIR.facebad.paid.model,'tencentarc/gfpgan');});
+test('fade repair reduces colour cast + raises contrast',()=>{
+  /* neutral scene with yellow fade cast + washed contrast */
+  const img=mkImg(40,30,(x,y)=>{const v=90+((x*7+y*13)%80);
+    return [v+55,v+25,v-25];});
+  const before=Core.qualityMetrics(img);
+  const out=Core.repairFade(img,0.9), after=Core.qualityMetrics(out);
+  assert.ok(after.colorCast<before.colorCast,before.colorCast+'->'+after.colorCast);
+  assert.ok(after.contrast>=before.contrast);});
+test('dust repair removes isolated dust pixels, keeps flat area',()=>{
+  const img=mkImg(30,30,()=>[120,130,140]);
+  [[5,5],[15,15],[25,8]].forEach(([x,y])=>{const i=(y*30+x)*4;
+    img.data[i]=255;img.data[i+1]=255;img.data[i+2]=255;});
+  const out=Core.repairDust(img,0.5);
+  [[5,5],[15,15],[25,8]].forEach(([x,y])=>{const i=(y*30+x)*4;
+    assert.ok(Math.abs(out.data[i]-120)<10,'dust at '+x+','+y+' = '+out.data[i]);});
+  const j=(2*30+2)*4;assert.strictEqual(out.data[j],120);});
+test('red-eye repair fixes tapped eye only',()=>{
+  const img=mkImg(40,20,(x,y)=>(x>8&&x<14&&y>7&&y<13)?[220,40,40]:[150,120,110]);
+  const out=Core.repairRedEye(img,[{x:11,y:10,r:6}]);
+  const i=(10*40+11)*4;
+  assert.ok(out.data[i]<110,'red reduced: '+out.data[i]);
+  const k=(2*40+35)*4;assert.strictEqual(out.data[k],150);});
+test('brush inpaint fills masked hole, surroundings unchanged',()=>{
+  const img=mkImg(30,30,(x)=>[100+x*2,120,140]);
+  const mask=new Uint8Array(30*30);
+  for(let y=12;y<18;y++)for(let x=12;x<18;x++){mask[y*30+x]=1;
+    const i=(y*30+x)*4;img.data[i]=0;img.data[i+1]=0;img.data[i+2]=0;}
+  const out=Core.inpaintBrush(img,mask);
+  const c=(15*30+15)*4;
+  assert.ok(out.data[c]>90&&out.data[c]<170,'filled near gradient: '+out.data[c]);
+  const s=(2*30+2)*4;assert.strictEqual(out.data[s],104);
+  assert.strictEqual(out.data[s+1],120);});
+test('quality metrics sane',()=>{
+  const m=Core.qualityMetrics(mkImg(10,10,()=>[100,100,100]));
+  assert.strictEqual(m.brightness,100);assert.strictEqual(m.colorCast,0);});
+test('ad slot visibility: paid/elder/sen/child/closed hide',()=>{
+  assert.strictEqual(Core.adSlotVisible({audience:'adult'}),true);
+  assert.strictEqual(Core.adSlotVisible({audience:'teen'}),true);
+  assert.strictEqual(Core.adSlotVisible({audience:'adult',paid:true}),false);
+  assert.strictEqual(Core.adSlotVisible({audience:'adult',closed:true}),false);
+  ['elder','sen','child'].forEach(a=>
+    assert.strictEqual(Core.adSlotVisible({audience:a}),false,a));});
+test('repair use case is local scale1',()=>{
+  const u=Core.useCase('repair');
+  assert.strictEqual(u.engine,'local');assert.strictEqual(u.scale,1);});
+
 console.log('i18n');
 test('three languages, equal key counts',()=>{const ks=Object.values(I18n.I18N).map(d=>Object.keys(d).sort().join(','));
   assert.strictEqual(I18n.langs.length,3);assert.ok(ks[0]===ks[1]&&ks[1]===ks[2]);
@@ -104,7 +161,11 @@ test('app.js: keys session-first, export strips, confirm upload',()=>{
   const app=fs.readFileSync(path.join(root,'js/app.js'),'utf8');
   assert.ok(app.includes("sessionStorage.getItem('cp-key-'"));
   assert.ok(app.includes('Core.stripKeys(collectSettings())'));
-  assert.ok(app.includes("confirm(t('confirmUploadMsg')"));});
+  assert.ok(app.includes("confirm(t('confirmUploadMsg')"));
+  assert.ok(app.includes('Core.adSlotVisible'));
+  assert.ok(html.includes('id="repairCard"')&&html.includes('id="brushCanvas"'));
+  assert.ok(html.includes('id="adSlot"'));
+  assert.ok(!/adsbygoogle|ca-pub-/.test(html+app),'no real ad SDK/publisher id');});
 
 console.log('\n'+passed+' passed, '+failed+' failed');
 process.exit(failed?1:0);

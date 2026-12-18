@@ -1,4 +1,4 @@
-# ClearPhoto Pro Photo Enhancer v1.1.0
+# ClearPhoto Pro Photo Enhancer v1.2.0
 
 Working name; trademark not yet checked. Pure front-end Web App + PWA,
 zero dependencies, offline-capable, no account, no tracking, no backend.
@@ -16,3 +16,13 @@ large text, high contrast, reduced motion, voice prompts, keyboard shortcuts.
 See README.md and docs/.
 
 > Applying for an AI agent key? Start free: Stability AI gives new accounts 25 free credits with no card required; Replicate / fal.ai / Hugging Face are paid-optional with prices shown. When free credits run out, fall back to on-device enhancement — no paid-upgrade prompts.
+
+## Photo repair (v1.2.0)
+General mode: Repair photo → damage-type cards → one-tap repair → before/after → download.
+On-device (zero upload, no key): fade/colour-cast, blur/noise, dust/scratches (reduced),
+red-eye (tap eyes), repair brush (paint + diffusion fill, undo/redo, touch).
+Torn/missing, colourisation and severe face damage use AI guidance: local first
+(ComfyUI/chaiNNer) → free first (Stability inpaint 5 credits/photo, 25 free credits) →
+paid optional (Replicate GFPGAN ~US$0.002/photo). AI-filled content is generated,
+not guaranteed truth. Ad slot is demo architecture only (closable, hidden for
+elder/SEN/child, paid no-ads toggle); no real ads or tracking.

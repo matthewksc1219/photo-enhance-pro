@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClearPhoto Pro 相片無損增強</title>
+<title>ClearPhoto Pro 相片修復增強</title>
 <meta name="description" content="真無損保留、本機增強、自帶 AI Key（最多5個）引導申請。無帳號、無追蹤。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -75,6 +75,36 @@
     <div class="grid" id="useGrid" role="group" aria-label="Purpose"></div>
     <h3 data-i18n="engine"></h3>
     <div class="grid" id="engGrid" role="group" aria-label="Engine"></div>
+  </section>
+
+  <section class="card" id="repairCard" aria-labelledby="rpH" hidden>
+    <h2 id="rpH" data-i18n="repairTitle"></h2>
+    <p data-i18n="repairIntro"></p>
+    <div class="grid" id="dmgGrid" role="group" aria-label="Damage type"></div>
+    <p id="brushHint" class="note" data-i18n="brushHint"></p>
+    <div class="brush-wrap"><canvas id="brushCanvas" aria-label="Repair brush canvas"></canvas></div>
+    <div class="adv-grid">
+      <label><span data-i18n="brushSize"></span> <output id="brushSizeOut">36</output>
+        <input id="brushSize" type="range" min="8" max="120" value="36"></label>
+      <label><span data-i18n="brushHardness"></span> <output id="brushHardOut">70</output>
+        <input id="brushHard" type="range" min="10" max="100" value="70"></label>
+      <label><span data-i18n="repairStrength"></span> <output id="repStrOut">85</output>
+        <input id="repStr" type="range" min="10" max="100" value="85"></label>
+      <label><span data-i18n="dustSensitivity"></span> <output id="dustSensOut">50</output>
+        <input id="dustSens" type="range" min="0" max="100" value="50"></label>
+    </div>
+    <div class="row wrap">
+      <button id="undoBtn" data-i18n="undo"></button>
+      <button id="redoBtn" data-i18n="redo"></button>
+      <button id="clearMaskBtn" data-i18n="clearMask"></button>
+    </div>
+    <button id="repairBtn" class="primary huge" data-i18n="repairNow"></button>
+    <p id="metricsOut" class="note" aria-live="polite"></p>
+    <details id="aiRepairBox"><summary data-i18n="aiRepairTitle"></summary>
+      <p data-i18n="aiRepairBody"></p>
+      <button id="aiRepairBtn" class="big" data-i18n="aiRepairBtn"></button>
+    </details>
+    <p class="note" data-i18n="batchRepairNote"></p>
   </section>
 
   <section class="card" id="advCard" aria-labelledby="advH" hidden>
@@ -163,10 +193,16 @@
     <button id="deleteAllBtn" class="danger" data-i18n="deleteAllKeys"></button>
   </section>
 
+  <aside class="ad-slot" id="adSlot" aria-label="Advertisement demo slot" hidden>
+    <div><b data-i18n="adDemo"></b><p class="note" data-i18n="adDemoBody"></p>
+    <label class="check"><input type="checkbox" id="paidChk"> <span data-i18n="paidNoAds"></span></label></div>
+    <button id="adCloseBtn" data-i18n="adClose"></button>
+  </aside>
+
   <section class="card" aria-labelledby="pvH">
     <h2 id="pvH" data-i18n="privacyTitle"></h2>
     <p data-i18n="privacyBody"></p>
-    <p class="note"><span data-i18n="version"></span> 1.1.0 · <span data-i18n="trademarkNote"></span></p>
+    <p class="note"><span data-i18n="version"></span> 1.2.0 · <span data-i18n="trademarkNote"></span></p>
   </section>
   <pre id="autotest-results" hidden></pre>
 </main>

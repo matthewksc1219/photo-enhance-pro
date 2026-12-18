@@ -1,6 +1,29 @@
 {
- "name":"ClearPhoto Pro 相片無損增強","short_name":"ClearPhoto",
- "description":"真無損保留、本機增強、自帶 AI Key 引導申請",
- "start_url":".","display":"standalone","background_color":"#f4f7f6","theme_color":"#0b5e57",
- "icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+ "name": "ClearPhoto Pro 相片修復增強",
+ "short_name": "ClearPhoto",
+ "description": "相片修復、真無損保留、本機增強、自帶 AI Key 引導申請",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#f4f7f6",
+ "theme_color": "#0b5e57",
+ "icons": [
+  {
+   "src": "assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
 }

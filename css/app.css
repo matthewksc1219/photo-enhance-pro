@@ -47,3 +47,9 @@ ul{padding-left:20px}
 @media(max-width:640px){.top{flex-direction:column;align-items:flex-start}.grid{grid-template-columns:1fr 1fr}.choice{min-height:80px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.brush-wrap{margin:14px 0;border-radius:14px;overflow:hidden;background:#222;max-height:560px}
+#brushCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+#repairBtn{margin-top:16px}
+.ad-slot{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;border:2px dashed var(--brand2);border-radius:14px;padding:16px 18px;background:var(--card)}
+.ad-slot[hidden]{display:none}

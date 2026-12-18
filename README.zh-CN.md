@@ -1,4 +1,4 @@
-# ClearPhoto Pro 照片无损增强 v1.1.0
+# ClearPhoto Pro 照片无损增强 v1.2.0
 
 工作名，未查商标。纯前端 Web App + PWA，零依赖、可离线、无账号、无追踪、无后端。
 
@@ -11,3 +11,11 @@ AI 增强自带 Key（最多 5 个：Hugging Face / Replicate / fal.ai / Stabili
 详见 README.md 与 docs/。
 
 > 申请 AI Agent Key 先建议免费：Stability AI 新账户 25 免费 credits、无需绑卡优先；Replicate／fal.ai／Hugging Face 为付费可选并明示收费；免费额度用完降级本机增强，不弹付费升级。
+
+## 图片修复（v1.2.0）
+一般模式选「修复照片」→ 损坏类型大卡 → 一键修复 → 前后对比 → 下载。
+本机修复（零上传、无需 Key）：褪色偏色、模糊噪点、尘点划痕（减轻）、红眼（点眼睛）、
+修复笔刷（涂抹填补、撤销/重做）。撕裂缺失/黑白上色/严重人脸损坏走 AI 引导：
+本地优先 → 免费优先（Stability inpaint 每张 5 credits，25 免费 credits）→ 付费可选
+（Replicate GFPGAN 约 US$0.002/张）。AI 内容是生成的，不保证还原真相。
+广告位为示范架构（可关闭、长者/SEN/小朋友自动隐藏、付费去广告开关），未接真广告。

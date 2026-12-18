@@ -38,7 +38,7 @@ def main():
     print('== 3. Package ==')
     os.makedirs(OUT, exist_ok=True)
     zpath = os.path.join(OUT, 'PhotoEnhancePro.zip')
-    manifest = {'app': 'ClearPhoto Pro', 'version': '1.0.0',
+    manifest = {'app': 'ClearPhoto Pro', 'version': '1.2.0',
                 'built': datetime.now(timezone.utc).isoformat(), 'files': []}
     with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
         for rel in files():

@@ -17,3 +17,12 @@
 定位：唔同 Topaz 鬥專業畫質，做「任何人一開就用到、私隱優先、誠實標示」嘅入門至進階工具。
 優化排期：1) ONNX Web 本機 Real-ESRGAN（可選下載模型）2) 批量 ZIP 下載 3) RAW 預覽
 4) 供應商代理範本（Cloudflare Worker）5) 商標/域名查核。
+
+## 修復功能對照（v1.2.0 補充，查核 2026-12-19）
+- Topaz Photo AI / Remini：AI 修復畫質強，但付費訂閱、相片上雲（Remini）或專業桌面門檻高。
+- Photoshop Generative Fill：撕裂缺失補圖強，綁 Adobe 訂閱，生成內容要檢查。
+- LetsEnhance：雲端修復/上色按 credits 收費，要上傳。
+- 我哋定位：褪色/塵點/紅眼/筆刷本機免費零上傳先行（減輕損壞，誠實標示），
+  重損壞先引導本地（ComfyUI）→免費 credits（Stability inpaint 5 credits/張）→
+  付費可選（Replicate GFPGAN 約 US$0.002/張）；缺口係本機未內置 AI 修復模型
+  （ONNX 排下一批）、黑白上色未有本機模型。

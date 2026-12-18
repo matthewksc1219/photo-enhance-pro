@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-19
+- 圖片修復：一般模式「修復相片」流程，損壞類型大卡（褪色/模糊噪點/塵點刮痕/紅眼/筆刷/撕裂/上色/嚴重人臉）。
+- 本機修復零上傳：灰世界白平衡+對比拉伸、中值塵點減輕、紅眼點選修正、筆刷擴散填補（復原/重做/touch）、質素指標前後對比；合成損壞圖測試驗證。
+- AI 修復引導+實作：Stability inpaint/search-and-recolor（5 credits/張，免費 credits 先行）、Replicate tencentarc/gfpgan 人臉修復（付費可選）；本地優先清單不變。
+- 廣告變現架構：示範位標示/可關閉記住/長者 SEN 小朋友自動隱藏/付費去廣告開關（本機旗標示範）；無真廣告 SDK、無假發布商編號；文件加 AdSense 申請準備清單。
+- Muse Space 版「ClearPhoto Pro 相片修復增強」撳開即用（核心流程，批量/完整 Key 槽位喺 PWA 版）。
+- 三語 195 字串；測試 43 項。
+
 ## 1.1.0 — 2026-12-19
 - 本地 Agent 推薦清單（私隱優先）：內置本機增強、ONNX Web Real-ESRGAN（規劃中，標示模型大小/WebGPU）、Upscayl、chaiNNer、Real-ESRGAN ncnn-vulkan、ComfyUI，逐個標示本機唔上傳與硬件要求；Ollama／LM Studio 誠實標示只能睇相描述、唔能夠輸出增強像素。精靈揀私隱本機時列出本地選項；自訂 Endpoint 引導加 localhost 本地伺服器。
 
