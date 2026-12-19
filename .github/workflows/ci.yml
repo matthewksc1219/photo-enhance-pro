@@ -1,7 +1,14 @@
-name: CI
-on: [push, pull_request, workflow_dispatch]
+name: CI & Package
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  test:
+  test-and-package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -9,16 +16,23 @@ jobs:
         with: { node-version: '20' }
       - name: Run tests
         run: node tests/run-tests.js
-      - name: Upload web app artifact
+      - name: Secret scan
+        run: |
+          if grep -RInE 'hf_[A-Za-z0-9]{20,}|r8_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{32,}' --exclude-dir=.git --exclude=run-tests.js . ; then
+            echo 'Secret-like content found'; exit 1
+          fi
+          echo 'secret scan clean'
+      - name: Package zip
+        run: |
+          VERSION=$(grep -o "VERSION = '[0-9.]*'" js/core.js | grep -o '[0-9.]*')
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          mkdir -p dist/PhotoEnhancePro
+          cp -r index.html manifest.webmanifest sw.js css js assets docs README.md README.zh-CN.md README.en.md CHANGELOG.md LICENSE dist/PhotoEnhancePro/
+          cd dist && zip -r "ClearPhotoPro-v${VERSION}.zip" PhotoEnhancePro && sha256sum "ClearPhotoPro-v${VERSION}.zip" > "ClearPhotoPro-v${VERSION}.zip.sha256"
+      - name: Upload package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: photo-enhance-pro-web
+          name: ClearPhotoPro-v${{ env.VERSION }}
           path: |
-            index.html
-            css
-            js
-            assets
-            manifest.webmanifest
-            sw.js
-            README.md
-            LICENSE
+            dist/ClearPhotoPro-v${{ env.VERSION }}.zip
+            dist/ClearPhotoPro-v${{ env.VERSION }}.zip.sha256
