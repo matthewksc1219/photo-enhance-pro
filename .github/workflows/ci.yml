@@ -28,11 +28,11 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p dist/PhotoEnhancePro
           cp -r index.html manifest.webmanifest sw.js css js assets docs README.md README.zh-CN.md README.en.md CHANGELOG.md LICENSE dist/PhotoEnhancePro/
-          cd dist && zip -r "ClearPhotoPro-v${VERSION}.zip" PhotoEnhancePro && sha256sum "ClearPhotoPro-v${VERSION}.zip" > "ClearPhotoPro-v${VERSION}.zip.sha256"
+          cd dist && zip -r "MendlumeStudio-v${VERSION}.zip" PhotoEnhancePro && sha256sum "MendlumeStudio-v${VERSION}.zip" > "MendlumeStudio-v${VERSION}.zip.sha256"
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ClearPhotoPro-v${{ env.VERSION }}
+          name: MendlumeStudio-v${{ env.VERSION }}
           path: |
-            dist/ClearPhotoPro-v${{ env.VERSION }}.zip
-            dist/ClearPhotoPro-v${{ env.VERSION }}.zip.sha256
+            dist/MendlumeStudio-v${{ env.VERSION }}.zip
+            dist/MendlumeStudio-v${{ env.VERSION }}.zip.sha256
