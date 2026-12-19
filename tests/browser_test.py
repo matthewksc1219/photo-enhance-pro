@@ -32,7 +32,7 @@ with sync_playwright() as p:
         check(f'{label} no horizontal overflow ({overflow}px)', overflow <= 1)
         pg.goto(BASE + '/')
         pg.wait_for_load_state('networkidle')
-        pg.screenshot(path=os.path.join(SHOTS, f'clearphoto-{label}.png'), full_page=False)
+        pg.screenshot(path=os.path.join(SHOTS, f'mendlume-{label}.png'), full_page=False)
         pg.close()
     b.close()
 print('FAILED' if fails else 'ALL BROWSER TESTS PASSED', fails)

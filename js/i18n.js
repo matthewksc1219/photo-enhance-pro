@@ -2,7 +2,7 @@
 (function(root){'use strict';
 var I18N={
  "zh-Hant": {
-  "appTitle": "清相修復 ClearPhoto Pro",
+  "appTitle": "舊相回光 Mendlume Studio",
   "tagline": "真無損保留 · 本機增強 · 自帶 AI Key",
   "honestNote": "誠實講明：「無損」唔等於變返失去嘅細節。真無損只保留原圖；本機增強係插值放大；AI 會生成新像素，未必同真實一致，人臉同文字要檢查。",
   "modeGeneral": "一般模式",
@@ -199,7 +199,7 @@ var I18N={
   "trademarkNote": "已定名；名稱查核見 docs/BRAND.md，非法律意見。"
  },
  "zh-Hans": {
-  "appTitle": "清相修复 ClearPhoto Pro",
+  "appTitle": "旧相回光 Mendlume Studio",
   "tagline": "真无损保留 · 本机增强 · 自带 AI Key",
   "honestNote": "诚实说明：「无损」不等于找回失去的细节。真无损只保留原图；本机增强是插值放大；AI 会生成新像素，未必与真实一致，人脸和文字要检查。",
   "modeGeneral": "一般模式",
@@ -396,7 +396,7 @@ var I18N={
   "trademarkNote": "已定名；名称查核见 docs/BRAND.md，非法律意见。"
  },
  "en": {
-  "appTitle": "ClearPhoto Pro — Photo Repair & Enhancer",
+  "appTitle": "Mendlume Studio — Photo Repair & Enhancer",
   "tagline": "True lossless · On-device · Bring your own AI key",
   "honestNote": "Honest note: 'lossless' cannot restore lost detail. True-lossless keeps the original; on-device mode interpolates; AI invents new pixels that may differ from reality — check faces and text.",
   "modeGeneral": "Simple mode",
@@ -596,5 +596,5 @@ var I18N={
 function t(lang,key){return (I18N[lang]&&I18N[lang][key])||I18N['zh-Hant'][key]||key;}
 var api={I18N:I18N,t:t,langs:Object.keys(I18N)};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
-root.ClearPhotoI18n=api;
+root.MendlumeI18n=api;
 })(typeof window!=='undefined'?window:globalThis);

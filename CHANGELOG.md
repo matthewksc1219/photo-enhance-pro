@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2 — 2026-12-19
+- 改名「舊相回光 Mendlume Studio」（Kenny 指示中英文都改；舊名清相修復 ClearPhoto Pro 停用）：PWA 標題/manifest/README 三語/文件/圖示 alt/WebApp Space 全面套用；10 組候選逐組網上查核，定案衝突風險最低（docs/BRAND.md，搜尋層面非法律查冊，官方商標查冊未做）。倉庫名維持 photo-enhance-pro。
+
 ## 1.2.1 — 2026-12-19
 - 定名「清相修復 ClearPhoto Pro」（Kenny 拍板）：PWA 標題/manifest/README 三語/文件/圖示 alt 全面套用，WebApp Space 標題同步；docs/BRAND.md 記錄名稱查核（中文名未見同名衝突；英文近似同類名眾多、美國 CLEARPHOTO 商標屬金融類別；域名/社交未註冊，非法律意見）。
 - GitHub 打包 workflow 升級：測試+密鑰掃描+打包 zip artifact+版本標籤觸發（唔自動出公開 Release）。

@@ -1,8 +1,8 @@
-/* ClearPhoto Pro app — all processing on-device except explicit AI upload
+/* Mendlume Studio app — all processing on-device except explicit AI upload
    to the provider the user chose, with their own key. */
 (function(){
 'use strict';
-var Core=window.ClearPhotoCore, I18n=window.ClearPhotoI18n;
+var Core=window.MendlumeCore, I18n=window.MendlumeI18n;
 var $=function(id){return document.getElementById(id);};
 var state={lang:localStorage.getItem('cp-lang')||'zh-Hant',mode:localStorage.getItem('cp-mode')||'general',
  aud:'adult',use:'oldphoto',engine:'ai',photo:null,queue:[],resultUrl:null,resultName:'',fetchCount:0,
@@ -106,7 +106,7 @@ function renderQueue(){var ul=$('batchList');ul.innerHTML='';
 function samplePhoto(){var c=document.createElement('canvas');c.width=320;c.height=240;var x=c.getContext('2d');
  var g=x.createLinearGradient(0,0,320,240);g.addColorStop(0,'#7ec8e3');g.addColorStop(1,'#f7c873');
  x.fillStyle=g;x.fillRect(0,0,320,240);x.fillStyle='#0b5e57';x.beginPath();x.arc(110,100,46,0,7);x.fill();
- x.fillStyle='#fff';x.font='bold 28px sans-serif';x.fillText('ClearPhoto',130,200);
+ x.fillStyle='#fff';x.font='bold 28px sans-serif';x.fillText('Mendlume',130,200);
  c.toBlob(function(b){addFiles([new File([b],'sample.png',{type:'image/png'})]);},'image/png');}
 
 /* ---------- on-device processing ---------- */
@@ -315,7 +315,7 @@ function wizard(){var a={purpose:$('wizPurpose').value,budget:$('wizBudget').val
  out.innerHTML='<p><b>'+t('wizResult')+':</b> '+
   r.providers.map(function(id,i){var p=Core.providerById(id);return (i+1)+'. '+p.name+' ('+tierLabel(p)+')';}).join(' → ')+'</p><p class="note">'+t('freeFirstNote')+'</p>';
  $('provSel').value=r.providers[0];syncModelInput();setEngine('ai');}
-function collectSettings(){var s=settings();return{app:'ClearPhotoPro',version:Core.VERSION,use:state.use,
+function collectSettings(){var s=settings();return{app:'MendlumeStudio',version:Core.VERSION,use:state.use,
  engine:state.engine,settings:s,lang:state.lang};}
 function applySettings(o){if(!o||!o.settings)return;var s=o.settings;
  if(o.use)selectUse(o.use);if(o.engine)setEngine(o.engine);
@@ -335,13 +335,13 @@ function renderHistory(){var hist=JSON.parse(localStorage.getItem('cp-history')|
   li.textContent=h.at.slice(0,16).replace('T',' ')+' · '+h.name+' · '+h.engine+' · '+h.w+'×'+h.h;ul.appendChild(li);});}
 function downloadText(name,text,type){var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();}
-function diagnostics(){var lines=['ClearPhoto Pro '+Core.VERSION+' diagnostics',new Date().toISOString(),
+function diagnostics(){var lines=['Mendlume Studio '+Core.VERSION+' diagnostics',new Date().toISOString(),
  'lang='+state.lang+' mode='+state.mode+' audience='+state.aud+' engine='+state.engine+' use='+state.use,
  'photo='+(state.photo?state.photo.name+' '+state.photo.w+'x'+state.photo.h+' sha256='+state.photo.sha:'none'),
  'queue='+state.queue.length,'ua='+navigator.userAgent];
  Core.PROVIDERS.forEach(function(p){lines.push('provider '+p.id+' key='+(getKey(p.id)?'set(masked)':'none')+
    ' model='+(localStorage.getItem('cp-model-'+p.id)||p.defaultModel));});
- downloadText('clearphoto-diagnostics.txt',lines.join('\n'));}
+ downloadText('mendlume-diagnostics.txt',lines.join('\n'));}
 
 
 /* ---------- photo repair (on-device) ---------- */
@@ -543,7 +543,7 @@ function init(){
    all[n]=Core.stripKeys(collectSettings());
    localStorage.setItem('cp-presets',JSON.stringify(all));renderPresets();};
  $('presetExportBtn').onclick=function(){
-   downloadText('clearphoto-settings.json',JSON.stringify(Core.stripKeys(collectSettings()),null,2),'application/json');};
+   downloadText('mendlume-settings.json',JSON.stringify(Core.stripKeys(collectSettings()),null,2),'application/json');};
  $('presetImportInput').onchange=function(){var f=this.files[0];if(!f)return;
    f.text().then(function(txt){applySettings(Core.stripKeys(JSON.parse(txt)));status(t('doneMsg'));})
    .catch(function(e){status(t('errorMsg')+': '+e.message);});};

@@ -1,9 +1,9 @@
-/* ClearPhoto Pro core logic — pure functions, testable in Node and browser.
+/* Mendlume Studio core logic — pure functions, testable in Node and browser.
    No network, no storage of keys here. Keys never leave the user's browser
    except to the provider the user explicitly chose. */
 (function (root) {
   'use strict';
-  var VERSION = '1.2.1';
+  var VERSION = '1.2.2';
   var CHECKED_DATE = '2026-12-19';
 
   /* At most 5 AI agent slots. Prices checked 2026-12-19 against official
@@ -45,7 +45,7 @@
      models can describe/assess a photo but cannot output enhanced pixels,
      so they are listed honestly as NOT suitable for enhancement itself. */
   var LOCAL_OPTIONS = [
-    { id:'builtin', name:'ClearPhoto 本機增強 (built-in)', url:'', status:'available',
+    { id:'builtin', name:'Mendlume 本機增強 (built-in)', url:'', status:'available',
       hardware:'Any device / browser, no download', privacy:'local-no-upload',
       note:'Interpolation upscale + sharpen/denoise in this app. Free, offline, zero upload. Not AI.' },
     { id:'onnx-web', name:'ONNX Web Real-ESRGAN x4v3 (browser)', url:'https://huggingface.co/vlad-grig/realesr-general-x4v3-onnx', status:'planned',
@@ -401,5 +401,5 @@
     repairFade:repairFade, repairDust:repairDust, repairRedEye:repairRedEye,
     inpaintBrush:inpaintBrush, qualityMetrics:qualityMetrics, adSlotVisible:adSlotVisible };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.ClearPhotoCore = api;
+  root.MendlumeCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

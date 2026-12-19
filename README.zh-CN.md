@@ -1,4 +1,4 @@
-# 清相修复 ClearPhoto Pro v1.2.1
+# 旧相回光 Mendlume Studio v1.2.2
 
 已定名（2026-12-19 Kenny 拍板）；名称查核结果见 docs/BRAND.md，非法律意见。纯前端 Web App + PWA，零依赖、可离线、无账号、无追踪、无后端。
 
