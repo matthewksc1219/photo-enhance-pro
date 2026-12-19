@@ -19,3 +19,7 @@ AI 增强自带 Key（最多 5 个：Hugging Face / Replicate / fal.ai / Stabili
 本地优先 → 免费优先（Stability inpaint 每张 5 credits，25 免费 credits）→ 付费可选
 （Replicate GFPGAN 约 US$0.002/张）。AI 内容是生成的，不保证还原真相。
 无广告版、免费、任何人都可以使用：不卖广告、没有广告位，全部功能开放任何人使用。
+
+## 授权
+
+MIT License 开源，免费、任何人都可以用。见 [LICENSE](LICENSE)。

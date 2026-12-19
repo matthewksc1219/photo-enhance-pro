@@ -25,3 +25,7 @@ Torn/missing, colourisation and severe face damage use AI guidance: local first
 (ComfyUI/chaiNNer) → free first (Stability inpaint 5 credits/photo, 25 free credits) →
 paid optional (Replicate GFPGAN ~US$0.002/photo). AI-filled content is generated,
 not guaranteed truth. Ad-free and free for everyone to use: no ads are sold, there are no ad slots, and all features are open to everyone.
+
+## License
+
+MIT License — open source, free for anyone to use. See [LICENSE](LICENSE).
