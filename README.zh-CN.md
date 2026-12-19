@@ -1,6 +1,6 @@
 # 旧相回光 Mendlume Studio v1.2.2
 
-已定名（2026-12-19 Kenny 拍板）；名称查核结果见 docs/BRAND.md，非法律意见。纯前端 Web App + PWA，零依赖、可离线、无账号、无追踪、无后端。
+2026-12-19 改名（Kenny 指示中英文都改）；名称查核结果见 docs/BRAND.md，非法律意见。纯前端 Web App + PWA，零依赖、可离线、无账号、无追踪、无后端。
 
 诚实概念：真无损只保留原图（同尺寸 PNG + SHA-256）；本机增强是插值放大、零上传；
 AI 增强自带 Key（最多 5 个：Hugging Face / Replicate / fal.ai / Stability AI / 自订 Endpoint），
