@@ -16,13 +16,13 @@ function status(msg){$('status').textContent=msg;speak(msg);}
 function applyLang(){
  document.documentElement.lang=state.lang;
  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
- $('langSel').value=state.lang; buildUseGrid(); buildEngGrid(); buildDmgGrid(); buildSliders(); buildSlots(); updateCost(); updateDpi(); updateAdSlot();
+ $('langSel').value=state.lang; buildUseGrid(); buildEngGrid(); buildDmgGrid(); buildSliders(); buildSlots(); updateCost(); updateDpi();
 }
 function setMode(m){state.mode=m;localStorage.setItem('cp-mode',m);
  $('advCard').hidden=(m!=='advanced');
  $('modeGeneral').setAttribute('aria-pressed',m==='general');
  $('modeAdvanced').setAttribute('aria-pressed',m==='advanced');}
-function setAud(a){state.aud=a;setTimeout(updateAdSlot,0);
+function setAud(a){state.aud=a;
  document.querySelectorAll('#audRow button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.aud===a);});
  document.body.classList.toggle('elder',a==='elder');
  document.body.classList.toggle('sen',a==='sen');
@@ -494,13 +494,6 @@ function aiRepair(){
    return;
  }
  status(t('aiRepairBody'));}
-/* ---------- ad slot (demo architecture only) ---------- */
-function updateAdSlot(){var el=$('adSlot');if(!el)return;
- var paid=localStorage.getItem('cp-paid')==='1';
- var closed=localStorage.getItem('cp-ad-closed')==='1';
- $('paidChk').checked=paid;
- el.hidden=!Core.adSlotVisible({paid:paid,closed:closed,audience:state.aud});}
-
 /* ---------- wiring ---------- */
 function init(){
  $('langSel').onchange=function(){state.lang=this.value;localStorage.setItem('cp-lang',state.lang);applyLang();};
@@ -577,8 +570,6 @@ function init(){
  [['brushSize','brushSizeOut'],['brushHard','brushHardOut'],
   ['repStr','repStrOut'],['dustSens','dustSensOut']].forEach(function(pair){
    $(pair[0]).oninput=function(){$(pair[1]).textContent=this.value;};});
- $('adCloseBtn').onclick=function(){localStorage.setItem('cp-ad-closed','1');updateAdSlot();};
- $('paidChk').onchange=function(){localStorage.setItem('cp-paid',this.checked?'1':'0');updateAdSlot();};
  applyLang();setMode(state.mode);selectUse('oldphoto');renderQueue();renderPresets();renderHistory();
  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)
    navigator.serviceWorker.register('sw.js').catch(function(){});

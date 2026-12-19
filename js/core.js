@@ -3,7 +3,7 @@
    except to the provider the user explicitly chose. */
 (function (root) {
   'use strict';
-  var VERSION = '1.2.2';
+  var VERSION = '1.2.3';
   var CHECKED_DATE = '2026-12-19';
 
   /* At most 5 AI agent slots. Prices checked 2026-12-19 against official
@@ -372,14 +372,6 @@
              channelMeans:means, colorCast:cast };
   }
 
-  /* Ad-slot architecture (demo only): show unless paid / elder / SEN /
-     child / user-closed. No real ad SDK, no publisher id, no tracking. */
-  function adSlotVisible(o){
-    o=o||{};
-    if(o.paid||o.closed) return false;
-    if(o.audience==='elder'||o.audience==='sen'||o.audience==='child') return false;
-    return true;
-  }
 
   var USE_CASES = [
     { id:'oldphoto', engine:'ai', scale:2, face:true,  denoise:40, sharpen:30, color:20, contrast:15 },
@@ -399,7 +391,7 @@
     buildRequest:buildRequest, testRequest:testRequest, parseOutput:parseOutput,
     USE_CASES:USE_CASES, useCase:useCase, REPAIR_TYPES:REPAIR_TYPES, AI_REPAIR:AI_REPAIR,
     repairFade:repairFade, repairDust:repairDust, repairRedEye:repairRedEye,
-    inpaintBrush:inpaintBrush, qualityMetrics:qualityMetrics, adSlotVisible:adSlotVisible };
+    inpaintBrush:inpaintBrush, qualityMetrics:qualityMetrics };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MendlumeCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

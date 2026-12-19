@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.3 — 2026-12-19
+- 冇廣告版（Kenny 2026-12-19 定案）：移除廣告示範位、付費去廣告開關、adSlotVisible 邏輯同相關 i18n／CSS，唔賣廣告，全部功能開放任何人使用。
+
 ## 1.2.2 — 2026-12-19
 - 改名「舊相回光 Mendlume Studio」（Kenny 指示中英文都改；舊名清相修復 ClearPhoto Pro 停用）：PWA 標題/manifest/README 三語/文件/圖示 alt/WebApp Space 全面套用；10 組候選逐組網上查核，定案衝突風險最低（docs/BRAND.md，搜尋層面非法律查冊，官方商標查冊未做）。倉庫名維持 photo-enhance-pro。
 

@@ -1,4 +1,4 @@
-# Mendlume Studio — Photo Repair & Enhancer v1.2.2
+# Mendlume Studio — Photo Repair & Enhancer v1.2.3
 
 Final name (chosen 2026-12-19); see docs/BRAND.md for the name check (not legal advice). Pure front-end Web App + PWA,
 zero dependencies, offline-capable, no account, no tracking, no backend.
@@ -24,5 +24,4 @@ red-eye (tap eyes), repair brush (paint + diffusion fill, undo/redo, touch).
 Torn/missing, colourisation and severe face damage use AI guidance: local first
 (ComfyUI/chaiNNer) → free first (Stability inpaint 5 credits/photo, 25 free credits) →
 paid optional (Replicate GFPGAN ~US$0.002/photo). AI-filled content is generated,
-not guaranteed truth. Ad slot is demo architecture only (closable, hidden for
-elder/SEN/child, paid no-ads toggle); no real ads or tracking.
+not guaranteed truth. Ad-free and free for everyone to use: no ads are sold, there are no ad slots, and all features are open to everyone.

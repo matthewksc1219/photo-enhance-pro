@@ -191,10 +191,6 @@ var I18N={
   "repairDone": "修復完成，可以對比同下載。",
   "needMask": "請先塗抹要修復嘅位置，或撳紅眼位置。",
   "batchRepairNote": "批量修復用同一損壞類型設定（筆刷/紅眼手動位置唔會套用到批量）。",
-  "adDemo": "廣告（示範位）",
-  "adDemoBody": "呢度係預留廣告位示範，暫時冇真廣告、冇追蹤。付費版冇廣告。",
-  "adClose": "關閉廣告位",
-  "paidNoAds": "付費版（去廣告）示範開關",
   "step3r": "第 3 步：一鍵修復／增強",
   "trademarkNote": "已定名；名稱查核見 docs/BRAND.md，非法律意見。"
  },
@@ -388,10 +384,6 @@ var I18N={
   "repairDone": "修复完成，可以对比和下载。",
   "needMask": "请先涂抹要修复的位置，或点红眼位置。",
   "batchRepairNote": "批量修复用同一损坏类型设定（笔刷/红眼手动位置不会套用到批量）。",
-  "adDemo": "广告（示范位）",
-  "adDemoBody": "这里是预留广告位示范，暂时没有真广告、没有追踪。付费版没有广告。",
-  "adClose": "关闭广告位",
-  "paidNoAds": "付费版（去广告）示范开关",
   "step3r": "第 3 步：一键修复／增强",
   "trademarkNote": "已定名；名称查核见 docs/BRAND.md，非法律意见。"
  },
@@ -585,10 +577,6 @@ var I18N={
   "repairDone": "Repair done — compare and download.",
   "needMask": "Paint the damaged area first, or tap the red eyes.",
   "batchRepairNote": "Batch repair uses the same damage type (manual brush/red-eye taps do not apply to batch).",
-  "adDemo": "Advertisement (demo slot)",
-  "adDemoBody": "Reserved ad slot demo. No real ads and no tracking yet. Paid version has no ads.",
-  "adClose": "Close ad slot",
-  "paidNoAds": "Paid version (no ads) demo toggle",
   "step3r": "Step 3: Repair / Enhance",
   "trademarkNote": "Final name; see docs/BRAND.md for the name check (not legal advice)."
  }

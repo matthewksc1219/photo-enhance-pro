@@ -120,13 +120,8 @@ test('brush inpaint fills masked hole, surroundings unchanged',()=>{
 test('quality metrics sane',()=>{
   const m=Core.qualityMetrics(mkImg(10,10,()=>[100,100,100]));
   assert.strictEqual(m.brightness,100);assert.strictEqual(m.colorCast,0);});
-test('ad slot visibility: paid/elder/sen/child/closed hide',()=>{
-  assert.strictEqual(Core.adSlotVisible({audience:'adult'}),true);
-  assert.strictEqual(Core.adSlotVisible({audience:'teen'}),true);
-  assert.strictEqual(Core.adSlotVisible({audience:'adult',paid:true}),false);
-  assert.strictEqual(Core.adSlotVisible({audience:'adult',closed:true}),false);
-  ['elder','sen','child'].forEach(a=>
-    assert.strictEqual(Core.adSlotVisible({audience:a}),false,a));});
+test('冇廣告版：core 無廣告邏輯',()=>{
+  assert.strictEqual(Core.adSlotVisible,undefined);});
 test('repair use case is local scale1',()=>{
   const u=Core.useCase('repair');
   assert.strictEqual(u.engine,'local');assert.strictEqual(u.scale,1);});
@@ -162,10 +157,10 @@ test('app.js: keys session-first, export strips, confirm upload',()=>{
   assert.ok(app.includes("sessionStorage.getItem('cp-key-'"));
   assert.ok(app.includes('Core.stripKeys(collectSettings())'));
   assert.ok(app.includes("confirm(t('confirmUploadMsg')"));
-  assert.ok(app.includes('Core.adSlotVisible'));
+  assert.ok(!app.includes('adSlotVisible')&&!app.includes('paidChk'),'no ad logic/toggle in app.js');
   assert.ok(html.includes('id="repairCard"')&&html.includes('id="brushCanvas"'));
-  assert.ok(html.includes('id="adSlot"'));
-  assert.ok(!/adsbygoogle|ca-pub-/.test(html+app),'no real ad SDK/publisher id');});
+  assert.ok(!html.includes('id="adSlot"')&&!/廣告示範|示範位|去廣告/.test(html),'no ad slot in html');
+  assert.ok(!/adsbygoogle|ca-pub-|adsense/i.test(html+app),'no ad SDK/publisher id');});
 
 console.log('\n'+passed+' passed, '+failed+' failed');
 process.exit(failed?1:0);
